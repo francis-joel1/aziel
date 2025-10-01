@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AZIEL SMART ACADEMY - Kisumu</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --primary: #1a4f8b;
+            --primary-dark: #0f3662;
+            --secondary: #e67e22;
+            --accent: #3498db;
+            --light: #f8f9fa;
+            --dark: #2c3e50;
+            --text: #34495e;
+            --success: #27ae60;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            overflow-x: hidden;
+            background-color: var(--light);
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        /* Navigation */
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            color: var(--primary);
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-brand span {
+            color: var(--secondary);
+        }
+
+        .nav-link {
+            color: var(--text);
+            font-weight: 500;
+            margin: 0 10px;
+            transition: all 0.3s;
+            position: relative;
+            font-size: 1rem;
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .nav-link.active:after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(rgba(26, 79, 139, 0.85), rgba(26, 79, 139, 0.85)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            color: white;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            opacity: 0.9;
+        }
+
+        .hero-cta {
+            margin-top: 30px;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            border: none;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #d35400;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(230, 126, 34, 0.4);
+        }
+
+        .btn-outline-light {
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-left: 15px;
+        }
+
+        .btn-outline-light:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Section Styling */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary);
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        /* Program Cards */
+        .program-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+            height: 100%;
+            overflow: hidden;
+            background: white;
+        }
+
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .program-card .card-header {
+            background: var(--primary);
+            color: white;
+            border-radius: 12px 12px 0 0 !important;
+            font-weight: 600;
+            padding: 20px;
+            font-size: 1.2rem;
+        }
+
+        .program-card .card-body {
+            padding: 25px;
+        }
+
+        .program-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        /* About Section */
+        .about-section {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .about-img {
+            border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .about-img:hover {
+            transform: scale(1.02);
+        }
+
+        .vision-mission {
+            background: var(--primary);
+            color: white;
+            border-radius: 12px;
+            padding: 40px;
+            margin-top: 50px;
+        }
+
+        /* Stats Counter */
+        .stats-counter {
+            background: var(--primary);
+            padding: 70px 0;
+            color: white;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Program Highlights */
+        .program-highlight {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .highlight-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .highlight-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 80px 0;
+        }
+
+        .gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            height: 300px;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Contact Form */
+        .contact-form {
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            border-radius: 12px;
+            background: white;
+        }
+
+        .form-control {
+            padding: 14px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.2rem rgba(26, 79, 139, 0.15);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-links h5 {
+            font-weight: 600;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .footer-links h5:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--secondary);
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            margin-top: 40px;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 2.3rem;
+            }
+
+            .section-padding {
+                padding: 60px 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .btn-primary,
+            .btn-outline-light {
+                width: 100%;
+                margin-bottom: 15px;
+                margin-left: 0;
+            }
+
+            .hero-cta {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .contact-form {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-graduation-cap me-2"></i>AZIEL <span>ACADEMY</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#programs">Programs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#gallery">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-primary" href="#contact">Enroll Now</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <div class="hero-content">
+                        <h1 class="animate__animated animate__fadeInDown">Shaping Smart Minds, Building Bright Futures
+                        </h1>
+                        <p class="animate__animated animate__fadeIn animate__delay-1s">AZIEL SMART ACADEMY provides
+                            exceptional education and mentorship programs to help students excel academically and
+                            personally.</p>
+                        <div class="hero-cta animate__animated animate__fadeInUp animate__delay-2s">
+                            <a href="#programs" class="btn btn-primary">Explore Programs</a>
+                            <a href="#contact" class="btn btn-outline-light">Contact Us</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Students studying together" class="img-fluid about-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Counter -->
+    <section class="stats-counter">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="500">0</div>
+                        <div class="stat-label">Students Enrolled</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="50">0</div>
+                        <div class="stat-label">Expert Mentors</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="95">0</div>
+                        <div class="stat-label">Success Rate</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="5">0</div>
+                        <div class="stat-label">Programs</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Preview -->
+    <section class="section-padding program-highlight">
+        <div class="container">
+            <h2 class="section-title">Our Programs</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="highlight-card">
+                        <div class="highlight-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h4>Online Classes</h4>
+                        <p>Comprehensive online tuition with expert teachers and interactive learning experiences.</p>
+                        <a href="#programs" class="btn btn-outline-primary mt-3">Learn More</a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="highlight-card">
+                        <div class="highlight-icon">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <h4>Mentorship Program</h4>
+                        <p>Guidance and support for personal development and academic success at all levels.</p>
+                        <a href="#programs" class="btn btn-outline-primary mt-3">Learn More</a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="highlight-card">
+                        <div class="highlight-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <h4>Career Guidance</h4>
+                        <p>Expert advice on course selection, university applications, and career pathways.</p>
+                        <a href="#programs" class="btn btn-outline-primary mt-3">Learn More</a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5">
+                <a href="#programs" class="btn btn-primary">View All Programs</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section-padding gallery-section">
+        <div class="container">
+            <h2 class="section-title">Our Learning Environment</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1591123120675-6f7f1aae0e5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Modern Classroom">
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Students Collaborating">
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Digital Learning">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Our Programs</h2>
+
+            <div class="row">
+                <!-- Program 1 -->
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="program-card">
+                        <div class="card-header">
+                            NYANZA TOP ONLINE CLASSES
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Lesson hours:</strong> 8:30am–12:00 noon</p>
+                            <p><strong>Subjects offered:</strong> Mathematics, Chemistry, Biology, Physics, English,
+                                Kiswahili</p>
+                            <p><strong>Other activities:</strong> Weekly essay competition, Weekend set book
+                                discussions, Weekly online exams, Weekly examiner talks</p>
+                            <a href="#contact" class="btn btn-primary mt-3">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Program 2 -->
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="program-card">
+                        <div class="card-header">
+                            MENTORSHIP PROGRAM
+                        </div>
+                        <div class="card-body">
+                            <h5>Girls Mentorship</h5>
+                            <p>Health, hygiene, sex education, adolescence, dangers, parental relationship, phone usage,
+                                drug abuse</p>
+
+                            <h5>Boys Mentorship</h5>
+                            <p>Health, hygiene, sex education, adolescence, dangers, parental relationship, phone usage,
+                                drug abuse</p>
+                            <a href="#contact" class="btn btn-primary mt-3">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Program 3 -->
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="program-card">
+                        <div class="card-header">
+                            CAREER MENTORSHIP
+                        </div>
+                        <div class="card-body">
+                            <p>Career guidance (Grade 7–12), Course selection, University selection, Drug & substance
+                                abuse awareness</p>
+                            <a href="#contact" class="btn btn-primary mt-3">Get Guidance</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Program 4 -->
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="program-card">
+                        <div class="card-header">
+                            UNIVERSITY MENTORSHIP
+                        </div>
+                        <div class="card-body">
+                            <p>General university life, time management, balancing social/academic life, Christian life,
+                                transition to work</p>
+                            <a href="#contact" class="btn btn-primary mt-3">Join Program</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Program 5 -->
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="program-card">
+                        <div class="card-header">
+                            LEADERSHIP TRAINING
+                        </div>
+                        <div class="card-body">
+                            <p>Training/induction for J.S.S leaders, senior school councils, university councils, church
+                                youth leaders</p>
+                            <a href="#contact" class="btn btn-primary mt-3">Request Training</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="section-padding about-section">
+        <div class="container">
+            <h2 class="section-title">About Us</h2>
+
+            <div class="row mb-5">
+                <div class="col-lg-6 about-content">
+                    <h3 class="mb-4">Welcome to Aziel Smart Academy</h3>
+                    <p class="lead">We are dedicated to providing quality education and mentorship programs to students
+                        in Kisumu and beyond.</p>
+                    <p>Our academy was founded on the principle that every student deserves access to excellent
+                        education and guidance to help them navigate the challenges of academic life and personal
+                        development.</p>
+                    <p>With a team of experienced educators and mentors, we provide a supportive environment where
+                        students can thrive academically and personally.</p>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Classroom" class="img-fluid about-img">
+                </div>
+            </div>
+
+            <div class="vision-mission">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h3><i class="fas fa-eye me-2"></i> Our Vision</h3>
+                        <p>To be the leading educational institution in the region, known for producing well-rounded
+                            individuals who excel in their chosen fields and contribute positively to society.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h3><i class="fas fa-bullseye me-2"></i> Our Mission</h3>
+                        <p>To provide a holistic education that combines academic rigor with practical life skills,
+                            mentorship, and character building, preparing students for the challenges of the modern
+                            world.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="contact-form">
+                        <form>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="name" class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="name" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="email" class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="subject" class="form-label">Subject</label>
+                                <input type="text" class="form-control" id="subject" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea class="form-control" id="message" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                    </div>
+
+                    <div class="row mt-5">
+                        <div class="col-md-4 text-center mb-4">
+                            <div class="program-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <h4>Address</h4>
+                            <p>Kisumu, Kenya</p>
+                        </div>
+                        <div class="col-md-4 text-center mb-4">
+                            <div class="program-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <h4>Phone</h4>
+                            <p>+254 XXX XXX XXX</p>
+                        </div>
+                        <div class="col-md-4 text-center mb-4">
+                            <div class="program-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <h4>Email</h4>
+                            <p>info@azielacademy.ac.ke</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h3>AZIEL SMART ACADEMY</h3>
+                    <p>Shaping Smart Minds, Building Bright Futures</p>
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 footer-links">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#programs">Programs</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4 footer-links">
+                    <h5>Programs</h5>
+                    <ul>
+                        <li><a href="#programs">Online Classes</a></li>
+                        <li><a href="#programs">Mentorship Program</a></li>
+                        <li><a href="#programs">Career Guidance</a></li>
+                        <li><a href="#programs">Leadership Training</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4 footer-links">
+                    <h5>Contact Info</h5>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Kisumu, Kenya</li>
+                        <li><i class="fas fa-phone me-2"></i> +254 XXX XXX XXX</li>
+                        <li><i class="fas fa-envelope me-2"></i> info@azielacademy.ac.ke</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright text-center">
+                <p>&copy; 2025 AZIEL SMART ACADEMY. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Animate stats counter
+        const animateStats = function () {
+            const stats = document.querySelectorAll('.stat-number');
+            stats.forEach(stat => {
+                const position = stat.getBoundingClientRect();
+
+                if (position.top < window.innerHeight - 100 && !stat.classList.contains('counting')) {
+                    stat.classList.add('counting');
+                    const target = parseInt(stat.getAttribute('data-count'));
+                    const duration = 2000;
+                    const increment = target / (duration / 16);
+                    let current = 0;
+
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            clearInterval(timer);
+                            current = target;
+                        }
+                        stat.textContent = Math.round(current);
+                    }, 16);
+                }
+            });
+        };
+
+        window.addEventListener('scroll', animateStats);
+        animateStats();
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a.nav-link, a.btn').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if (this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 70,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
